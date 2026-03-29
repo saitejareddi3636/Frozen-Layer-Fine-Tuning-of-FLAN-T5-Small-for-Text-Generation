@@ -1,0 +1,44 @@
+# Example configuration (mirror of src.config defaults / overrides).
+# Phase 2+ training scripts will load YAML; until then, edit ProjectConfig in code.
+
+model:
+  model_name_or_path: google/flan-t5-small
+  freezing_strategy: last_decoder
+
+data:
+  source: huggingface
+  hf_dataset_name: samsum
+  hf_split: train
+  hf_max_samples: 2000
+  # Local JSONL (uncomment and set paths to use custom FAQ / flat data without code changes):
+  # source: jsonl
+  # jsonl_path: data/raw/sample_faq_columns.jsonl
+  # local_layout: faq
+  # faq_question_key: question
+  # faq_answer_key: answer
+  # faq_context_key: context
+  # faq_input_template: null
+  max_input_chars: 2000
+  max_target_chars: 512
+  train_ratio: 0.85
+  val_ratio: 0.10
+  test_ratio: 0.05
+  random_seed: 42
+
+prompt:
+  template_name: instruction_summarize_dialogue
+
+training:
+  num_train_epochs: 2
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  learning_rate: 5.0e-5
+  max_input_length: 128
+  max_target_length: 64
+  seed: 42
+
+inference:
+  max_new_tokens: 64
+  num_beams: 1
+  temperature: 1.0
+  do_sample: false

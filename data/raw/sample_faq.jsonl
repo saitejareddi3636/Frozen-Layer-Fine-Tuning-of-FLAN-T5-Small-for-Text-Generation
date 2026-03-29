@@ -1,0 +1,3 @@
+{"input": "What is photosynthesis?", "target": "The process plants use to turn light energy into chemical energy, usually producing oxygen."}
+{"input": "Define machine learning in one sentence.", "target": "Machine learning is training algorithms on data so they improve at a task without explicit rules for every case."}
+{"input": "Why do we use validation sets?", "target": "To tune hyperparameters and estimate generalization without touching the test set."}
